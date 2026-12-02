@@ -58,7 +58,7 @@ the short form.
 
 Requirements:
 
-- Python 3.9 or later, for the two bundled scripts. No extra packages.
+- Python 3.10 or later, for the two bundled scripts. No extra packages.
 - The Notion connector in Claude Code, only if you want entries in Notion.
 
 ## Quick start
