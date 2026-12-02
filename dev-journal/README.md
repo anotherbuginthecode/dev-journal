@@ -36,16 +36,19 @@ without facts behind them are marked with what is still missing.
 
 ## Install
 
-**As a Claude Code plugin:**
+**As a Claude Code plugin.** dev-journal ships in the
+[anotherbuginthecode](https://github.com/anotherbuginthecode/skills) plugin,
+which installs all of that marketplace's skills:
 
 ```
 /plugin marketplace add anotherbuginthecode/skills
-/plugin install dev-journal@anotherbuginthecode
+/plugin install anotherbuginthecode@anotherbuginthecode
 ```
 
-The command is then `/dev-journal:dev-journal`.
+The command is then `/anotherbuginthecode:dev-journal`.
 
-**As a plain skill**, for Claude Code or any agent that reads a skills folder:
+**As a plain skill**, to install only this one, for Claude Code or any agent
+that reads a skills folder:
 
 ```bash
 git clone https://github.com/anotherbuginthecode/dev-journal

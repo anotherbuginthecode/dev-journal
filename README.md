@@ -33,21 +33,25 @@ it.
 
 ## Install
 
-As a Claude Code plugin:
+As a Claude Code plugin, part of the
+[anotherbuginthecode](https://github.com/anotherbuginthecode/skills) plugin,
+which installs all of its skills:
 
 ```
 /plugin marketplace add anotherbuginthecode/skills
-/plugin install dev-journal@anotherbuginthecode
+/plugin install anotherbuginthecode@anotherbuginthecode
 ```
 
-Or as a plain skill:
+The command is then `/anotherbuginthecode:dev-journal`.
+
+Or on its own, as a plain skill:
 
 ```bash
 git clone https://github.com/anotherbuginthecode/dev-journal
 ln -s "$PWD/dev-journal/dev-journal" ~/.claude/skills/dev-journal
 ```
 
-Then run `/dev-journal setup` once, and `/dev-journal` at the end of the day.
+The command is then `/dev-journal`. Run it with `setup` once, then with no arguments at the end of the day.
 
 ## Repository layout
 
