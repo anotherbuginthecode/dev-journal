@@ -219,6 +219,9 @@ def render(session: dict, budget: int) -> str:
         head.append("- Commits: " + " | ".join(session["commits"]))
     head.append("\n### Conversation")
     body = "\n".join(session["events"])
+    if session["cwd"]:
+        # Paths inside the project read better, and leak less, when relative.
+        body = body.replace(session["cwd"].rstrip("/") + "/", "")
     if len(body) > budget:
         # Keep the opening (the goal) and the end (the outcome).
         body = body[: budget * 2 // 5] + "\n\n[... middle of session trimmed ...]\n\n" + body[-budget * 3 // 5 :]

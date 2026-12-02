@@ -1,7 +1,5 @@
 # dev-journal
 
-![dev-journal: Claude Code sessions turned into a daily dev journal](images/cover.png)
-
 `dev-journal` reads your [Claude Code](https://claude.com/claude-code) sessions for
 the day and writes one journal entry: what you were after, what you got, what
 you learned, the dead ends, and ideas worth turning into posts or articles.
@@ -14,31 +12,23 @@ decision three weeks ago.
 
 ## What an entry looks like
 
+[`examples/demo`](examples/demo) has two invented sessions, the digest the
+collector keeps from them, and the entry written from it. The entry opens like
+this:
+
 ```markdown
-# 2026-12-02 - Moved the journal config out of the skill
+# 2026-11-30 - A flaky total, a fast cache, and a rate that changes by the hour
 
-**TL;DR:** The skill hard-coded one person's content strategy. It now reads
-everything user-specific from a config file, and the session digest no longer
-leaks home directory paths.
-
-## What I was after
-## What I got
-## What I learned
-## Dead ends and friction
-## How I worked with AI
-## Content ideas
-### Your agent skill should not know where your files live
-- What I want to say: ...
-- Why it matters to the reader: ...
-- Facts and data from today: ...
-- What's missing: ...
-- Can it be public: ...
-## Retro questions
-1. What broke? ...
-## Threads to explore
-## Sessions
-- 16:08-16:20 Make dev-journal configurable - skills - `3f2a9c1e-...`
+**TL;DR:** A test that failed one run in five on CI came from summing floats in a
+set's random order; totals are now Decimal and 50 of 50 runs pass. A rates cache
+cut the March export from 41 s to 12.4 s but gave every invoice of a day the
+same rate, so it was reverted until finance says which timestamp counts.
 ```
+
+and continues with what you were after, what you got, what you learned, dead
+ends, how you worked with AI, content ideas, retro answers, threads to explore,
+and the list of sessions. Full text:
+[`examples/demo/expected/entry.md`](examples/demo/expected/entry.md).
 
 Every claim in the entry has to come from the sessions. If a result or a
 number is not in the transcripts, it does not go in the entry. Content ideas
@@ -46,16 +36,25 @@ without facts behind them are marked with what is still missing.
 
 ## Install
 
-As part of this repo's Claude Code plugin:
+**As a Claude Code plugin:**
 
 ```
 /plugin marketplace add anotherbuginthecode/skills
-/plugin install anotherbuginthecode-skills@anotherbuginthecode
+/plugin install dev-journal@anotherbuginthecode
 ```
 
-The command is then `/anotherbuginthecode-skills:dev-journal`. If you installed
-the skills globally with `scripts/install_global.py`, it is just
-`/dev-journal`. The examples below use the short form.
+The command is then `/dev-journal:dev-journal`.
+
+**As a plain skill**, for Claude Code or any agent that reads a skills folder:
+
+```bash
+git clone https://github.com/anotherbuginthecode/dev-journal
+ln -s "$PWD/dev-journal/dev-journal" ~/.claude/skills/dev-journal
+```
+
+The command is then `/dev-journal`, and `git pull` in the clone updates it.
+Use `cp -R` instead of `ln -s` if you want a frozen copy. The examples below use
+the short form.
 
 Requirements:
 
