@@ -9,19 +9,26 @@
 An Agent Skill that reads your [Claude Code](https://claude.com/claude-code)
 sessions for the day and writes one journal entry: what you were after, what
 you got, what you learned, the dead ends, and ideas worth turning into posts
-or articles. The entry goes to Notion, to a Markdown or text file, or to the
-chat.
+or articles.
 
-```
-~/.claude/projects/*.jsonl ──> collect_sessions.py ──> digest ──> Claude ──> entry ──> Notion | .md | chat
-   (your transcripts)          (drops tool output,               (goals, learnings,
-                                system text, subagents;           dead ends, content
-                                shortens paths)                   ideas, retro)
+## From sessions to journal
+
+```mermaid
+flowchart TD
+    Command["/dev-journal today"] -->|Selects the current project's sessions for today| Collect
+    Sessions["Claude Code transcripts (.jsonl)"] --> Collect["collect_sessions.py"]
+    Collect -->|Filters and condenses| Digest["Session digest"]
+    Digest -->|Claude writes| Entry["One daily journal entry"]
 ```
 
-Nothing in the entry is invented: every result, number, and decision has to
-come from the transcripts. Your preferences (destination, language, who you
-write for) live in a config file outside the skill.
+The collector keeps prompts, replies, and summaries of tool calls. It
+shortens paths and drops raw tool output, injected system text, and subagent
+transcripts. Claude uses the digest as evidence for every result, number,
+and decision in the entry.
+
+The entry goes to Notion, a Markdown or text file, or the chat. The config
+file lives outside the skill and stores your destination, language, and
+audience preferences.
 
 **User documentation:** [`dev-journal/README.md`](dev-journal/README.md):
 install, quick start, arguments, configuration, content profile, privacy,
